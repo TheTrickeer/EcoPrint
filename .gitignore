@@ -1,0 +1,14 @@
+# Maven e IntelliJ
+/target/
+.idea/
+*.iml
+*.class
+/out/
+*.log
+# Configuración local y secretos
+.env
+.env.*
+config/bd.properties
+# Archivos del sistema
+.DS_Store
+Thumbs.db
