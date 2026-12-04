@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS cliente (
     codigo VARCHAR(8) PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
     correo VARCHAR(150) NOT NULL,
-    CONSTRAINT ck_cliente_codigo CHECK (codigo REGEXP '^CLI-[0-9]{4}$'),
+    CONSTRAINT ck_cliente_codigo CHECK (CAST(LEFT(codigo, 4) AS BINARY) = 'CLI-' AND codigo REGEXP '^CLI-[0-9]{4}$'),
     CONSTRAINT ck_cliente_nombre CHECK (CHAR_LENGTH(TRIM(nombre)) > 0),
     CONSTRAINT ck_cliente_correo CHECK (correo REGEXP '^[^[:space:]@]+@[^[:space:]@]+[.][^[:space:]@]+$')
 ) ENGINE=InnoDB;
@@ -30,18 +30,18 @@ CREATE TABLE IF NOT EXISTS orden_impresion (
     acabado VARCHAR(10) NULL,
     CONSTRAINT fk_orden_cliente FOREIGN KEY (cliente_codigo) REFERENCES cliente(codigo),
     CONSTRAINT fk_orden_tipo FOREIGN KEY (tipo_id) REFERENCES tipo_orden(id),
-    CONSTRAINT ck_orden_codigo CHECK (codigo REGEXP '^IMP-[0-9]{4}$'),
+    CONSTRAINT ck_orden_codigo CHECK (CAST(LEFT(codigo, 4) AS BINARY) = 'IMP-' AND codigo REGEXP '^IMP-[0-9]{4}$'),
     CONSTRAINT ck_orden_descripcion CHECK (CHAR_LENGTH(TRIM(descripcion)) > 0),
     CONSTRAINT ck_orden_copias CHECK (copias BETWEEN 1 AND 100),
-    CONSTRAINT ck_orden_estado CHECK (estado IN ('PENDIENTE', 'EN_PROCESO', 'FINALIZADA')),
+    CONSTRAINT ck_orden_estado CHECK (CAST(estado AS BINARY) IN ('PENDIENTE', 'EN_PROCESO', 'FINALIZADA')),
     CONSTRAINT ck_orden_subtipo CHECK (
         (tipo_id = 1 AND paginas IS NOT NULL AND paginas BETWEEN 1 AND 500
-            AND modalidad IS NOT NULL AND modalidad IN ('BLANCO_Y_NEGRO', 'COLOR')
+            AND modalidad IS NOT NULL AND CAST(modalidad AS BINARY) IN ('BLANCO_Y_NEGRO', 'COLOR')
             AND tamano IS NULL AND acabado IS NULL)
         OR
         (tipo_id = 2 AND paginas IS NULL AND modalidad IS NULL
-            AND tamano IS NOT NULL AND tamano IN ('A3', 'A2')
-            AND acabado IS NOT NULL AND acabado IN ('MATE', 'BRILLANTE'))
+            AND tamano IS NOT NULL AND CAST(tamano AS BINARY) IN ('A3', 'A2')
+            AND acabado IS NOT NULL AND CAST(acabado AS BINARY) IN ('MATE', 'BRILLANTE'))
     )
 ) ENGINE=InnoDB;
 

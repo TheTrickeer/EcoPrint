@@ -12,3 +12,5 @@ config/bd.properties
 # Archivos del sistema
 .DS_Store
 Thumbs.db
+/lib/
+/.m2/
