@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.ecoprint.controller.OrdenFormController" prefWidth="670" prefHeight="790" stylesheets="@estilos.css" styleClass="app-root">
+    <top>
+        <VBox spacing="5" styleClass="header">
+            <padding><Insets top="15" right="24" bottom="15" left="24"/></padding>
+            <Label text="ECOPRINT  /  ÓRDENES" styleClass="eyebrow"/>
+            <Label fx:id="lblTitulo" text="Registrar orden" styleClass="header-title"/>
+            <HBox spacing="8"><Label text="Estado:" styleClass="header-subtitle"/><Label fx:id="lblEstado" text="Pendiente" styleClass="header-subtitle"/></HBox>
+        </VBox>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+            <content>
+                <VBox spacing="12">
+                    <padding><Insets top="16" right="24" bottom="18" left="24"/></padding>
+                    <Label text="01  Datos de la orden" styleClass="section-title"/>
+                    <GridPane hgap="12" vgap="8">
+                        <columnConstraints><ColumnConstraints minWidth="155"/><ColumnConstraints hgrow="ALWAYS" fillWidth="true"/></columnConstraints>
+                        <Label text="Código" GridPane.rowIndex="0"/><TextField fx:id="txtCodigo" promptText="IMP-0003" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                        <Label text="Descripción" GridPane.rowIndex="1"/><TextField fx:id="txtDescripcion" promptText="Descripción del trabajo" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                        <Label text="Cantidad de copias" GridPane.rowIndex="2"/><TextField fx:id="txtCopias" promptText="1 a 100" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                        <Label text="Tipo de orden" GridPane.rowIndex="3"/><ComboBox fx:id="cboTipo" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                    </GridPane>
+                    <Separator/>
+                    <Label text="02  Especificaciones" styleClass="section-title"/>
+                    <GridPane fx:id="camposDocumento" hgap="12" vgap="8">
+                        <columnConstraints><ColumnConstraints minWidth="155"/><ColumnConstraints hgrow="ALWAYS"/></columnConstraints>
+                        <Label text="Número de páginas"/><TextField fx:id="txtPaginas" promptText="1 a 500" GridPane.columnIndex="1"/>
+                        <Label text="Modalidad" GridPane.rowIndex="1"/><ComboBox fx:id="cboModalidad" promptText="Seleccione modalidad" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    </GridPane>
+                    <GridPane fx:id="camposAfiche" hgap="12" vgap="8">
+                        <columnConstraints><ColumnConstraints minWidth="155"/><ColumnConstraints hgrow="ALWAYS"/></columnConstraints>
+                        <Label text="Tamaño"/><ComboBox fx:id="cboTamano" promptText="Seleccione tamaño" maxWidth="Infinity" GridPane.columnIndex="1"/>
+                        <Label text="Acabado" GridPane.rowIndex="1"/><ComboBox fx:id="cboAcabado" promptText="Seleccione acabado" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    </GridPane>
+                    <Separator/>
+                    <Label text="03  Cliente" styleClass="section-title"/>
+                    <ComboBox fx:id="cboCliente" promptText="Seleccione un cliente existente" maxWidth="Infinity"/>
+                    <CheckBox fx:id="chkNuevoCliente" text="Registrar un cliente nuevo"/>
+                    <GridPane fx:id="camposCliente" hgap="12" vgap="8">
+                        <columnConstraints><ColumnConstraints minWidth="155"/><ColumnConstraints hgrow="ALWAYS"/></columnConstraints>
+                        <Label text="Código del cliente"/><TextField fx:id="txtClienteCodigo" promptText="CLI-0003" GridPane.columnIndex="1"/>
+                        <Label text="Nombre" GridPane.rowIndex="1"/><TextField fx:id="txtClienteNombre" promptText="Nombre ficticio" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                        <Label text="Correo" GridPane.rowIndex="2"/><TextField fx:id="txtClienteCorreo" promptText="cliente@example.com" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    </GridPane>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+    <bottom>
+        <VBox spacing="8" styleClass="footer">
+            <padding><Insets top="12" right="24" bottom="15" left="24"/></padding>
+            <Label fx:id="lblError" wrapText="true" styleClass="error-text"/>
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button text="Cancelar" onAction="#cancelar" cancelButton="true"/>
+                <Button text="Guardar orden" onAction="#guardar" styleClass="primary" defaultButton="true"/>
+            </HBox>
+        </VBox>
+    </bottom>
+</BorderPane>
