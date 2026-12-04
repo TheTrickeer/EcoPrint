@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.ecoprint.controller.MainController" prefWidth="1040" prefHeight="680" stylesheets="@estilos.css" styleClass="app-root">
+    <top>
+        <VBox spacing="5" styleClass="header">
+            <padding><Insets top="20" right="28" bottom="20" left="28"/></padding>
+            <Label text="ECOPRINT  /  CENTRO DE IMPRESIÓN" styleClass="eyebrow"/>
+            <Label text="Gestión de órdenes" styleClass="header-title"/>
+            <Label text="Documentos y afiches · Control de trabajos y clientes" styleClass="header-subtitle"/>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="15">
+            <padding><Insets top="20" right="28" bottom="20" left="28"/></padding>
+            <HBox spacing="14">
+                <VBox spacing="4" styleClass="stat-card" HBox.hgrow="ALWAYS">
+                    <Label text="ÓRDENES MOSTRADAS" styleClass="stat-label"/><Label fx:id="lblCantidad" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox spacing="4" styleClass="stat-card" HBox.hgrow="ALWAYS">
+                    <Label text="VALOR DE ÓRDENES MOSTRADAS" styleClass="stat-label"/><Label fx:id="lblTotal" text="\$0" styleClass="stat-value"/>
+                </VBox>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="txtBuscar" promptText="Buscar por código o nombre del cliente" HBox.hgrow="ALWAYS"/>
+                <Button text="Limpiar" onAction="#limpiarBusqueda"/>
+                <Button text="Actualizar" onAction="#cargar"/>
+                <Button text="+ Nueva orden" onAction="#registrar" styleClass="primary"/>
+            </HBox>
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS" minHeight="190">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="125"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="135"/>
+                    <TableColumn fx:id="colCliente" text="Cliente" prefWidth="240"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="155"/>
+                    <TableColumn fx:id="colValor" text="Valor (CLP)" prefWidth="150"/>
+                </columns>
+            </TableView>
+            <VBox spacing="5" styleClass="detail-card">
+                <Label text="DETALLE DEL TRABAJO" styleClass="stat-label"/>
+                <Label fx:id="lblDetalle" wrapText="true" text="Seleccione una orden para ver su detalle."/>
+            </VBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button fx:id="btnEditar" text="Editar" onAction="#editar"/>
+                <Button fx:id="btnEliminar" text="Eliminar" onAction="#eliminar" styleClass="danger"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnAvanzar" text="Avanzar estado" onAction="#avanzarEstado" styleClass="primary"/>
+            </HBox>
+            <Label fx:id="lblMensaje" text="Conectando a MySQL..." wrapText="true" styleClass="muted"/>
+        </VBox>
+    </center>
+</BorderPane>
