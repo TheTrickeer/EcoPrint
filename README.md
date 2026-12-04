@@ -1,2 +1,2 @@
-# EcoPrint
-Sistema de gestión de órdenes de impresión
+Rafael Hernandez
+Jesus Cantillo
